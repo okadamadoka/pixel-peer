@@ -1,3 +1,48 @@
+function openhone(clicked, div){
+  phoneVisible = false;
+
+  const phone = document.getElementById('smartphoneUI');
+  const click = document.querySelector('.click');
+  const b1 = document.querySelector('.b1');
+  //const b2 = document.querySelector('.b2');
+  // 開くボタン
+    console.log("開くが押されたよ～");
+    phone.style.top = 'calc(100% - 695px)';
+    b1.style.opacity = 0;
+    b1.style.pointerEvents = 'none'; // クリック無効化
+    click.style.cursor = 'pointer';
+    /*
+    setTimeout(() => {
+      //b2.style.opacity = 1;
+      //b2.style.pointerEvents = 'auto'; // クリック有効化
+
+    }, 500);
+    */
+    phoneVisible = true;
+}
+function closedhone(clicked, div){
+
+  const phone = document.getElementById('smartphoneUI');
+  const click = document.querySelector('.click');
+  const b1 = document.querySelector('.b1');
+  const b2 = document.querySelector('.b2');
+
+  console.log("閉じるが押されたよ～");
+  phone.style.top = '98%';
+  b2.style.opacity = 0;
+  b2.style.pointerEvents = 'none';//cursor: pointer;
+  click.style.cursor = 'default';
+
+  setTimeout(() => {
+    openhone(clicked, div);
+    if (!localStorage.getItem("tutorialDone")) {
+      playTutorial(tutorialMessages);
+    }
+  }, 500);
+
+  phoneVisible = false;
+}
+
 /**
  * スマホ専用の登録
  *
@@ -106,6 +151,18 @@ function clearAllMessages() {
   document.querySelectorAll(".center-message").forEach(msg => {
     msg.remove();
   });
+
+  // イルカ吹き出しを消す
+  const dolphinTalk = document.getElementById("dolphinTalk");
+  if (dolphinTalk) {
+    dolphinTalk.style.display = "none";
+  }
+
+  // イルカのタイマーも止める
+  if (window.dolphinTimer) {
+    clearTimeout(window.dolphinTimer);
+    window.dolphinTimer = null;
+  }
 }
 
   // 吹き出し
@@ -121,6 +178,24 @@ function showCenterMessage(text) {
     msg.classList.add("fade-out");
     setTimeout(() => msg.remove(), 600);
   }, 1800);
+}
+  // イルカUIの吹き出し
+function showDolphinMessage(text) {
+  loadItemsFromRoom(getAreaName());
+  clearAllMessages(); // ★ 先に消す！
+  const dolphinTalk = document.getElementById("dolphinTalk");
+  const sound = new Audio("../mp3/piko.mp3");
+
+  dolphinTalk.innerHTML = text.replace(/\n/g, "<br>");
+  dolphinTalk.style.display = "block";
+  dolphinTalk.style.whiteSpace = "nowrap";
+  sound.play();
+
+  clearTimeout(window.dolphinTimer);
+  window.dolphinTimer = setTimeout(() => {
+    dolphinTalk.style.display = "none";
+  }, 4000);
+
 }
 
 //メッセージ用
@@ -138,26 +213,45 @@ function showActionMessage(messages) {
     case "00":
     case "01":
     case "02":
+    if (phoneVisible) {
+      message =  messages.dolphin;
+    } else {
       message =  messages.text;
+    }
     break;
 
     case "03":
+      if (phoneVisible) {
+      message = isPlayed ? messages.dolphin2 : messages.dolphin;
+    } else {
       message = isPlayed ? messages.text2 : messages.text;
+    }
     break;
 
     case "05":
+      if (phoneVisible) {
+        message = messages.dolphin2;
+      } else {
         message = messages.text2;
+      }
       //保険のかけ方
       //message = message ?? messages.text ?? messages.dolphin;
     break;
 
     case "06":
+      if (phoneVisible) {
+        message = issolved ? messages.dolphin2 : messages.dolphin;
+      } else {
         message = issolved ? messages.text2 : messages.text;
+      }
       break;
   }
 
   if (!message) return;
-    showCenterMessage(message);
+
+  phoneVisible
+    ? showDolphinMessage(message)
+    : showCenterMessage(message);
 }
 function showItemAction(clicked) {
   showActionMessage(clicked);
@@ -175,15 +269,23 @@ function playSoundOnce(item) {
 
     // すでに鳴らしたアイテムは無視
     if (played.includes(item)) {
+        return;
+    }
+
+    let shouldPlay = !phoneVisible; // phoneVisible が false のときだけ鳴らす
+
+    if (shouldPlay) {
+        // 初回 → 音を鳴らす
+        const itemp3 = new Audio("../mp3/pick.mp3");
+        itemp3.load();
+        itemp3.play();
 
         // 配列に追加
         played.push(item);
 
         // 保存しなおす
         localStorage.setItem("played_sounds", JSON.stringify(played));
-        return;
     }
-
 }
 
 function showTenKey(callback) {

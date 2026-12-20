@@ -1,14 +1,14 @@
 const box = {
   north: {
-    background: "../img/shooting_site_bg.png",
+    background: "../img/撮影現場.png",
     items: [
       {
       item: "部屋",
-      img: "../img/shooting_site.png",
-      x: 120,
-      y: 80,
-      width: 480,
-      height: 352,
+      img: "../img/撮影背景.png",
+      x: 20,
+      y: -10,
+      width: 864,
+      height: 768,
       branch:"02",
 
       text: "なにこれ…",
@@ -17,9 +17,9 @@ const box = {
       },
       {
       item: "紙",
-      img: "../img/paper.png",
-      x: 320,
-      y: 350,
+      img: "../img/紙.png",
+      x: 40,
+      y: 65,
       width: 32,
       height: 32,
       branch:"04",
@@ -28,31 +28,31 @@ const box = {
     ],
   },
   east: {
-    background: "../img/shooting_site_bg2.png",
+    background: "../img/撮影現場2.png",
     items: [
       {
       item: "ドア2",
-      img: "../img/door2_closed.png",
-      x: 300,
-      y: 70,
-      width: 160,
-      height: 288,
+      img: "../img/ドア2-しまってる.png",
+      x: 40,
+      y: 25,
+      width: 192,
+      height: 388,
       branch:"04",
       zoomId: "work",
       },
     ],
   },
   south: {
-    background: "../img/shooting_site_bg4.png",
+    background: "../img/撮影現場4.png",
     items: [
       {
       item:"引き出し",
-      img:"../img/drawer.png",
-      img2:"../img/drawer2.png",
-      x: 130,
-      y: 220,
-      width: 128,
-      height: 192,
+      img:"../img/引き出し.png",
+      img2:"../img/引き出し2.png",
+      x: 10,
+      y: 50,
+      width: 192,
+      height: 288,
       branch:"06",
       zoomId: "caster",
 
@@ -69,27 +69,27 @@ const box = {
       },
       {
       item: "ドア1",
-      img: "../img/door_open_w.png",
-      x: 420,
-      y: 70,
-      width: 160,
-      height: 288,
+      img: "../img/ドア-あいてる-白.png",
+      x: 70,
+      y: 28,
+      width: 192,
+      height: 388,
       branch:"05",
       url: "./1.html",
       },
     ],
   },
   west: {
-    background: "../img/shooting_site_bg3.png",
+    background: "../img/撮影現場2.png",
     items: [
       {
       item: "ドア2",
-      img: "../img/door2_closed.png",
-      img2: "../img/door2_open.png",
-      x: 240,
-      y: 70,
-      width: 160,
-      height: 288,
+      img: "../img/ドア2-しまってる.png",
+      img2: "../img/ドア2-あいてる.png",
+      x: 40,
+      y: 25,
+      width: 192,
+      height: 388,
       branch:"03",
       url: "../end/end.html",
 
@@ -109,8 +109,8 @@ const box = {
       {
       item: "部屋",
       img: "../img/EXIT.png",
-      x: 400,
-      y: 100,
+      x: 44,
+      y: 23,
       width: 64,
       height: 32,
       branch:"02",
@@ -121,9 +121,9 @@ const box = {
       },
       {
       item: "リモコン",
-      img: "../img/rimocon.png",
-      x: 480,
-      y: 340,
+      img: "../img/リモコン.png",
+      x: 70,
+      y: 71,
       width: 32,
       height: 32,
       branch:"01",
@@ -137,15 +137,15 @@ const box = {
 
 const zoomBox = {
   caster: {
-    background: "../img/drawer_background.png",
+    background: "../img/引き出し背景.png",
     items: [
       {
       item: "長めのカギ",
-      img: "../img/key.png",
-      x: 320,
-      y:300,
-      width: 96,
-      height: 32,
+      img: "../img/カギ.png",
+      x: 45,
+      y: 55,
+      width: 128,
+      height: 64,
       branch: "01",
 
       text: "長めのカギを拾った",
@@ -155,33 +155,33 @@ const zoomBox = {
     ]
   },
   caster2:{
-    background: "../img/drawer_background.png",
+    background: "../img/引き出し背景.png",
     items: [
 
     ]
   },
   work: {
-    background: "../img/shooting_site_bg4.png",
+    background: "../img/撮影現場4.png",
     items: [
       {
         item: "デスク",
-        img: "../img/desk.png",
-        x: 325,
-        y: 250,
-        width: 256,
-        height: 160,
+        img: "../img/デスク.png",
+        x: 45,
+        y: 50,
+        width: 416,
+        height: 288,
         branch: "04",
 
         zoomId: "caster2",
       },
       {
         item: "テレビ",
-        img: "../img/tv.png",
-        img2: "../img/tv1.png",
-        x: 150,
-        y: 100,
-        width: 256,
-        height: 160,
+        img: "../img/テレビ.png",
+        img2: "../img/テレビ1.png",
+        x: 10,
+        y: 0,
+        width: 416,
+        height: 320,
         branch: "03",
         needItem: "リモコン",
 
@@ -198,7 +198,7 @@ const zoomBox = {
     ]
   },
   tips: {
-    background: "../img/tips.png",
+    background: "../img/ヒント1.png",
     items: [
 
     ]

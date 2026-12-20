@@ -1,5 +1,5 @@
 // ページ読み込み時に呼び出す
-//window.addEventListener("DOMContentLoaded", hideCollectedItemAndArrows);
+window.addEventListener("DOMContentLoaded", hideCollectedItemAndArrows);
 let collected = JSON.parse(localStorage.getItem("collectedItems")) || [];
 let played = JSON.parse(localStorage.getItem("played_sounds") || "[]");
 let solved = JSON.parse(localStorage.getItem("puzzleSolved") || "[]");
@@ -131,7 +131,7 @@ function loadItemsFromRoom(areaName) {
   // 🔁 背景を設定する（backgroundImage がある場合）
   if (backgroundImage) {
     gameContainer.style.backgroundImage = `url("${backgroundImage}")`;
-    //gameContainer.style.backgroundSize = 'cover';
+    gameContainer.style.backgroundSize = 'cover';
     gameContainer.style.backgroundPosition = 'center';
     gameContainer.style.imageRendering = 'pixelated';
   } else {
@@ -160,8 +160,8 @@ function loadItemsFromRoom(areaName) {
     img.className = 'item';
     img.dataset.item = el.item;
     img.style.userSelect = 'none';
-    img.style.left = `${el.x}px`;
-    img.style.top = `${el.y}px`;
+    img.style.left = `${el.x}%`;
+    img.style.top = `${el.y}%`;
     img.style.width = `${el.width}px`;
     img.style.height = `${el.height}px`;
     img.style.cursor = "pointer";
@@ -199,12 +199,11 @@ function attachItemEvents() {
 
       switch (clicked.branch) {
 
-        /*
-          case "00":  // スマホを拾う
+        case "00":  // スマホを拾う
           closedhone(clicked, div);
           Smartphoneget(clicked, div);
           break;
-        */
+
         case "01":  // 拾う
           handlePickUp(clicked, div);
           showItemAction(clicked);
@@ -280,6 +279,140 @@ function attachItemEvents() {
       
     });
   });
+}
+/**
+ * スマホの取得処理
+ */
+function hideCollectedItemAndArrows() {
+  // ① 保存済みアイテムを取得
+  const savedItem = localStorage.getItem("smartphoneItem");
+  const tutorialDone = localStorage.getItem("tutorialDone");//チュートリアル関数処理保存
+  const b2 = document.querySelector('.b2');
+
+  // ③ arrowLeft と arrowRight を表示
+  const hone = document.getElementById('smartphoneUI');
+  const arrows = document.querySelectorAll('.arrow');
+
+  if (!savedItem) return; // まだ何も拾ってない場合は終了
+
+  // ② スマホUIは即表示
+  hone.style.display = "block";
+
+  // ③ チュートリアル終了後に探索解放
+  if (tutorialDone === "true") {
+    b2.style.opacity = 1;
+    b2.style.pointerEvents = 'auto'; // クリック有効化
+    phoneVisible = false;
+    arrows.forEach(el => {
+      if (el)
+        el.style.display = "block";
+    });
+    loadItemsFromRoom(getAreaName());
+  }
+}
+
+
+const tutorialMessages = [
+  "はじめまして〜！",
+  "これから生活のサポートを\nさせていただきます。",
+  "サポートAIのイルカと申します！",
+  "こちらが\nこれから貴方様のおうt……",
+  "……あれ？\n座標エラー……？",
+  "失礼しました！",
+  "先にお家の方へ\nご案内させていただきますね！",
+  "目の前にある扉と…",
+  "この先に非常口のある扉\nがありますので…",
+  "そちらまで進んでください！"
+];
+/**
+ * 自動メッセージ＆操作不能
+ * 
+ * @param {string} messages - シンプル配列
+ * @param {string} storageKey - 対応するローカル保存
+ */
+function playTutorial(messages, storageKey = "tutorialDone") {
+  let index = 0;
+  let delay = 2000;
+  let interval = 4000;
+  let timer; // 自動送り用タイマー
+  let canSkip = false;
+  let hintTimer = null;
+
+  // ブロッカーを作る
+  let blocker = document.getElementById("tutorialBlocker");
+  if (!blocker) {
+    blocker = document.createElement("div");
+    blocker.id = "tutorialBlocker";
+    Object.assign(blocker.style, {
+      position: "fixed",
+      inset: "0",
+      background: "rgba(0,0,0,0)", // 透明
+      zIndex: "9999",
+      //cursor: "pointer",
+    });
+    document.body.appendChild(blocker);
+  }
+  blocker.style.display = "block"; // 表示
+  blocker.style.cursor = "default";
+
+  const hint = document.querySelector(".hintcover");
+  // 次のメッセージを表示する関数
+  function next() {
+    // ★ 前回の矢印とタイマーを完全リセット
+    if (hintTimer) {
+      clearTimeout(hintTimer);
+      hintTimer = null;
+    }
+    hint.classList.remove("show");
+    canSkip = false;
+    blocker.style.cursor = "default";
+
+    if (index >= messages.length) {
+      localStorage.setItem(storageKey, "true");
+      hideCollectedItemAndArrows();
+      blocker.style.display = "none";
+      blocker.removeEventListener("click", clickHandler);
+      return;
+    }
+
+    showDolphinMessage(messages[index]);
+    index++;
+
+    // ★ 1秒後に矢印表示（必ず1回だけ）
+    hintTimer = setTimeout(() => {
+      canSkip = true;
+      blocker.style.cursor = "pointer";
+      hint.classList.add("show");
+    }, 1000);
+
+    timer = setTimeout(next, interval);
+  }
+  // クリックで次へ進む関数
+  function clickHandler() {
+    if (!canSkip) return; // ★ まだダメ！
+
+    clearTimeout(timer); // 自動送りのタイマーを消す
+    next();
+  }
+
+  blocker.addEventListener("click", clickHandler);
+
+  // 2秒遅延してスタート
+  setTimeout(next, delay);
+}
+
+//ロック関数
+let isTalking = false;
+
+function lockWhileTalking(callback, duration = 2500) {
+  if (isTalking) return;
+
+  isTalking = true;
+  callback();
+
+  setTimeout(() => {
+    isTalking = false;
+  }, duration);
 }
 
 /**

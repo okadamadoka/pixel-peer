@@ -1,5 +1,30 @@
 let cIndex = 0;
 
+//乱数弄り関数 初回先頭 被りなし
+function pickDialogSmart(el) {
+  const dialogs = el.dialogs;
+
+  // 初回は100%
+  if (!el._usedOnce) {
+    el._usedOnce = true;
+    el._lastDialog = dialogs[0];
+    return dialogs[0];
+  }
+
+  // 1個しかない場合はそれしか出せない
+  if (dialogs.length <= 1) {
+    return dialogs[0];
+  }
+
+  let next;
+  do {
+    next = dialogs[Math.floor(Math.random() * dialogs.length)];
+  } while (next === el._lastDialog);
+
+  el._lastDialog = next;
+  return next;
+}
+
 // 表示を更新する関数
 function updateView() {
   const nameElem = document.getElementById('item-name');
@@ -26,7 +51,7 @@ function updateView() {
   // 画像出力
     current.data.forEach(el => {
       const img = document.createElement('img');
-      back.style.backgroundImage = 'url("../img/background.png")';
+      back.style.backgroundImage = 'url("../img/壁紙_イルカ.png")';
       img.src = el.img;
       linkElem.classList.add("kari");
       //textdiv.classList.add("windou");
@@ -59,7 +84,7 @@ function updateView() {
   else if (current.name === "マップ") {
     // 🗺️ マップは画像とaタグいっぱい
     current.data.forEach(el => {
-      back.style.backgroundImage = 'url("../img/background.png")';
+      back.style.backgroundImage = 'url("../img/壁紙_イルカ.png")';
       const a = document.createElement('a');
       a.classList.add("map");
       a.textContent = el.name;
@@ -71,7 +96,7 @@ function updateView() {
   } 
   else if (current.name === "インベントリ") {
       inventory.forEach(el => {
-        back.style.backgroundImage = 'url("../img/background.png")';
+        back.style.backgroundImage = 'url("../img/壁紙_イルカ.png")';
         const line = document.createElement('div');
         line.textContent = el.join(' / ');
         linkElem.appendChild(line);
@@ -79,7 +104,7 @@ function updateView() {
   }
   else if (current.name === "デバッグ用") {
     current.data.forEach(el => {
-      back.style.backgroundImage = 'url("../img/background.png")';
+      back.style.backgroundImage = 'url("../img/壁紙_イルカ.png")';
       const textdiv = document.createElement('div');
       textdiv.textContent = el.text;
       textdiv.style.cursor = 'pointer';
@@ -94,7 +119,7 @@ function updateView() {
   }
   else if (current.name === "リセット") {
     current.data.forEach(el => {
-      back.style.backgroundImage = 'url("../img/background.png")';
+      back.style.backgroundImage = 'url("../img/壁紙_イルカ.png")';
       const textdiv = document.createElement('div');
       textdiv.textContent = el.text;
       textdiv.style.cursor = 'pointer';

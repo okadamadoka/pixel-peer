@@ -1,15 +1,15 @@
 const box = {
   north: {
-    background: "../img/white.png",
+    background: "../img/まっしろ.png",
     items: [
       {
       item: "ドア",
-      img: "../img/door_closed.png",
-      img2: "../img/door_open_b.png",
-      x: 160,
-      y: 70,
-      width: 160,
-      height: 288,
+      img: "../img/ドア-しまってる.png",
+      img2: "../img/ドア-あいてる-黒.png",
+      x: 20,
+      y: 22,
+      width: 192,
+      height: 388,
       branch:"03",
       url: "./2.html",
 
@@ -26,10 +26,9 @@ const box = {
       dolphin: "開いていませんね…？\n…カギを探しましょうか",
       dolphin2: "開きました！",
       },
-      /*
       {
       item: "スマホ",
-      img: "../img/item_hone.png",
+      img: "../img/スマホアイテム.png",
       x: 70,
       y: 90,
       width: 128,
@@ -37,24 +36,23 @@ const box = {
       branch:"00",
       text: "スマホを拾った"
       },
-      */
     ],
   },
   east: {
-    background: "../img/white.png",
+    background: "../img/まっしろ.png",
     items: [
     
     ],
   },
   south: {
-    background: "../img/white.png",
+    background: "../img/まっしろ.png",
     items: [
       {
       item: "あな？",
-      img: "../img/cursor_1.png",
-      img2: "../img/cursor_2.png",
-      x: 330,
-      y: 180,
+      img: "../img/カーソル-あな.png",
+      img2: "../img/カーソル-くろ.png",
+      x: 50,
+      y: 40,
       width: 32,
       height: 64,
       branch:"03",
@@ -73,9 +71,9 @@ const box = {
       },
       {
         item: "カギ",
-        img: "../img/key.png",
-        x: 200,
-        y: 380,
+        img: "../img/カギ.png",
+        x: 20,
+        y: 75,
         width: 64,
         height: 32,
         branch: "01",
@@ -88,13 +86,13 @@ const box = {
     ],
   },
   west: {
-    background: "../img/white.png",
+    background: "../img/まっしろ.png",
     items: [
       {
       item: "カーソル",
-      img: "../img/cursor.png",
-      x: 480,
-      y: 380,
+      img: "../img/カーソル-おちてる.png",
+      x: 80,
+      y: 80,
       width: 64,
       height: 32,
       branch:"01",

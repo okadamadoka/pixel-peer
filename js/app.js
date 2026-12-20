@@ -79,12 +79,11 @@ const reset = [
   },
 ];
 const youso = [
-  /*
   {
       name: "イルカ",
       data: dolphinData
   },
-  
+  /*
   {
       name: "マップ",
       data: map

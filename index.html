@@ -49,7 +49,7 @@
   
   <div class="scroll-cover">
         <div class="items">
-          <img class="item" src="img/00.png" alt="四コマ漫画">
+          <img class="item" src="img/四コマ-00.png" alt="四コマ漫画">
         </div>
     <div class="arrow-left">&#x2B9C;</div> <!-- 左矢印 -->
     <div class="arrow-right">&#x2B9E;</div> <!-- 右矢印 -->
@@ -110,10 +110,10 @@ const item = document.querySelector('.item');
 let currentIndex = 0; // いま表示してるアイテムの番号
 
 const directions = [
-  "img/00.png",
-  "img/01.png",
-  "img/04.png",
-  "img/03.png"
+  "img/四コマ-00.png",
+  "img/四コマ-01.png",
+  "img/四コマ-04.png",
+  "img/四コマ-03.png"
 ];
 function loadItemsFromRoom(el){
   item.src = directions[el];
@@ -156,7 +156,7 @@ updateDots();
 
 Promise.all([
   new Promise(resolve => window.addEventListener('load', resolve)), // ページ読み込み完了
-  new Promise(resolve => setTimeout(resolve, 1500)) // 最低1.5秒待つ
+  new Promise(resolve => setTimeout(resolve, 1000)) // 最低1.5秒待つ
 ]).then(() => {
   const loader = document.getElementById('loader');
   const game = document.querySelector('.game-wrapper');
