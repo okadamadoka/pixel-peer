@@ -13,32 +13,40 @@
   <title>ダ ウソロ?＿ド</title>
 </head>
 <body class="dotgothic16-regular ">
-<div id="loader">Now loading…</div>
-<div id="cover">
-  <div class="game-cover">
-    <div class="game-wrapper">
-      <div id="game-container"></div>
-    </div>
-
-    <div class="arrow-top">&#x2B9D;</div>
-    <div class="arrow arrow-left">&#x2B9C;</div>
-    <div class="arrow arrow-right">&#x2B9E;</div>
-    <div class="arrow-bottom">&#x2B9F;</div>
+  <div id="loader">Now loading…</div>
+  <div class="game-wrapper">
+    <div id="game-container"></div>
   </div>
-  <div class="hone-cover">
-    <div class="phoneScreen">
-          <div class="hone-reset"></div>
-            <!-- スマホの中身（切り替え可能） -->
-            <p id="item-name"></p>
-            <div id="item-link"></div>
-            <div class="hintcover">
-              <div class="hint">&#x2B9F;</div>
-            </div>
+
+  <div id="smartphoneUI">
+    <div class="b1">
+      <img src="../img/ボタン.png" alt="ボタン">
+    </div>
+    <div class="b2">
+      <img src="../img/ボタン2.png" alt="ボタン">
+    </div>
+    <div class="click">
+      <img src="../img/スマホ_透過.png" id="phoneFrame"/>
+    </div>
+      <div id="hone-container" class="phoneScreen">
+        <div class="hone-left">&#x2B9C;</div>
+        <div class="hone-right">&#x2B9E;</div>
+          <!-- スマホの中身（切り替え可能） -->
+          <p id="item-name"></p>
+          <div id="item-link"></div>
+          <div class="hintcover">
+            <div class="hint">&#x2B9F;</div>
+          </div>
       </div>
       <!-- スマホの中にイルカの吹き出しを配置する -->
       <div id="dolphinTalk" class="windou"></div>
   </div>
-</div>
+
+  <div class="arrow-top">&#x2B9D;</div>
+  <div class="arrow arrow-left">&#x2B9C;</div>
+  <div class="arrow arrow-right">&#x2B9E;</div>
+  <div class="arrow-bottom">&#x2B9F;</div>
+
   <script src="../js/room-1.js"></script>
   <script src="../js/app.js"></script>
   <script src="../js/branch.js"></script>
@@ -49,24 +57,21 @@
   こっちは本番用
   <script src="../js/hone.js"></script>
   -->
-  <script src="../js/basyo.js"></script>
   <script src="../js/map.js"></script>
   <!--<script src="../js/basyo.js"></script>-->
   <script>
    Promise.all([
     new Promise(resolve => window.addEventListener('load', resolve)), // ページ読み込み完了
-    new Promise(resolve => setTimeout(resolve, 1500)) // 最低1秒待つ
+    new Promise(resolve => setTimeout(resolve, 1000)) // 最低1秒待つ
   ]).then(() => {
     const loader = document.getElementById('loader');
-    const game = document.getElementById('cover');
-    const phone = document.querySelector('.phoneScreen');
+    const game = document.querySelector('.game-wrapper');
 
     loader.style.opacity = 0; // フェードアウト
 
     setTimeout(() => {
       loader.remove();
       game.style.opacity = 1;
-      phone.style.opacity = 1;
 
       // ✅ itemsを生成する処理をここで呼ぶ！
       if (typeof initItems === 'function') {

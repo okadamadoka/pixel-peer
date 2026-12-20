@@ -26,7 +26,7 @@
   <script>
   Promise.all([
   new Promise(resolve => window.addEventListener('load', resolve)), // ページ読み込み完了
-  new Promise(resolve => setTimeout(resolve, 1500)) // 最低1.5秒待つ
+  new Promise(resolve => setTimeout(resolve, 1000)) // 最低1.5秒待つ
     ]).then(() => {
       const loader = document.getElementById('loader');
       const game = document.querySelector('.game-wrapper');
